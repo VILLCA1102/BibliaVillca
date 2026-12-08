@@ -1,0 +1,9 @@
+Biblia de Principios NT — Android
+
+Este proyecto contiene la Biblia RVR1960 integrada, los principios y el control de lectura.
+No requiere cargar rv1960.json desde el teléfono.
+
+La compilación puede hacerse automáticamente en GitHub Actions con el archivo:
+.github/workflows/build-apk.yml
+
+El APK generado se llama app-debug.apk y es apto para instalación personal en Android.

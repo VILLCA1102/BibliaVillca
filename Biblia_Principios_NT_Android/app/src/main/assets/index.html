@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biblia de Principios NT</title>
+  <meta name="theme-color" content="#183f32" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="brand">Biblia de Principios NT</div>
+    <div class="subbrand">RVR1960 • Nuevo Testamento • Lectura • Progreso • Principios</div>
+  </div>
+  <div class="header-actions"><span id="bibleStatus" class="status">Cargando Biblia…</span><button id="installAppBtn" class="header-btn hidden" style="display:none">Instalar app</button><button id="changeBibleBtn" class="header-btn" style="display:none">Biblia</button></div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-view="inicio">Inicio</button>
+  <button class="tab" data-view="biblia">Biblia</button>
+  <button class="tab" data-view="lectura">Mi lectura</button>
+</nav>
+<main>
+  <section id="view-inicio" class="view active">
+    <div class="home-grid">
+      <article class="card daily-card">
+        <div class="eyebrow">VERSÍCULO DEL DÍA • NUEVO TESTAMENTO</div>
+        <blockquote id="dailyVerseText">Cargando…</blockquote>
+        <div id="dailyVerseRef" class="daily-ref"></div>
+        <div class="actions">
+          <button id="anotherVerseBtn" class="btn ghost">Otro versículo</button>
+          <button id="goDailyVerseBtn" class="btn primary">Leerlo</button>
+        </div>
+      </article>
+      <article class="card total-card">
+        <div class="eyebrow">PROGRESO DEL NUEVO TESTAMENTO</div>
+        <div class="big-percent"><span id="homePercent">0</span>%</div>
+        <div class="track"><div id="homeProgressBar" class="fill"></div></div>
+        <div class="triplet">
+          <div><strong id="homeChaptersDone">0</strong><span>capítulos</span></div>
+          <div><strong id="homeBooksDone">0</strong><span>libros completos</span></div>
+          <div><strong id="homeCompletions">0</strong><span>lecturas terminadas</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="home-grid lower">
+      <article class="card">
+        <div class="eyebrow">CONTINUAR LECTURA</div>
+        <h2 id="continueTitle">Aún no hay lectura iniciada</h2>
+        <p id="continueSubtitle" class="muted">Cuando marques un capítulo, continuarás desde aquí.</p>
+        <button id="continueBtn" class="btn primary">Continuar</button>
+      </article>
+      <article class="card">
+        <div class="eyebrow">ÚLTIMOS LIBROS TERMINADOS</div>
+        <div id="recentCompletions" class="compact-list"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="view-biblia" class="view">
+    <div class="reader-layout">
+      <aside class="card controls">
+        <label>Libro</label>
+        <select id="bookSelect"></select>
+        <label>Capítulo</label>
+        <select id="chapterSelect"></select>
+        <div class="two-buttons">
+          <button id="prevChapterBtn" class="btn ghost">← Anterior</button>
+          <button id="nextChapterBtn" class="btn ghost">Siguiente →</button>
+        </div>
+        <button id="markChapterBtn" class="btn primary full">✓ Marcar capítulo leído</button>
+        <button id="unmarkChapterBtn" class="btn ghost full">Desmarcar capítulo</button>
+        <div id="chapterProgressMini" class="progress-note"></div>
+      </aside>
+
+      <article class="card scripture">
+        <div class="scripture-head">
+          <div>
+            <div class="eyebrow">REINA-VALERA 1960 • NUEVO TESTAMENTO</div>
+            <h1 id="chapterTitle">Cargando…</h1>
+          </div>
+          <div class="search-box">
+            <input id="searchInput" type="search" placeholder="Buscar en el Nuevo Testamento…" />
+            <button id="searchBtn" class="btn ghost">Buscar</button>
+          </div>
+        </div>
+        <div id="searchResults" class="search-results hidden"></div>
+        <div class="reading-help">Los números dorados tienen uno o más principios. Haz clic en un versículo para verlos.</div>
+        <div id="verses" class="verses"></div>
+      </article>
+
+      <aside class="card principle-panel">
+        <div class="eyebrow">PRINCIPIOS BÍBLICOS</div>
+        <h2 id="principleTitle">Principios del capítulo</h2>
+        <div id="principleRef" class="principle-ref"></div>
+        <div id="principleContent"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-lectura" class="view">
+    <div class="page-head">
+      <div class="eyebrow">CONTROL DE LECTURA</div>
+      <h1>Mi progreso en el Nuevo Testamento</h1>
+    </div>
+    <div class="reading-cards">
+      <article class="card stat-card"><span>Nuevo Testamento</span><strong id="readingPercent">0%</strong><small id="readingCount">0/0 capítulos</small></article>
+      <article class="card stat-card"><span>Libros completos</span><strong id="readingBooks">0/27</strong><small>en el ciclo actual</small></article>
+      <article class="card stat-card"><span>Lecturas terminadas</span><strong id="readingCompletions">0</strong><small>historial acumulado</small></article>
+      <article class="card stat-card"><span>Principios</span><strong id="principlesMode">NT</strong><small>por capítulo y versículo</small></article>
+    </div>
+    <div id="booksProgress" class="books-progress"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close-modal>×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div id="setupModal" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-card setup-card">
+    <div class="eyebrow">PRIMER INICIO</div>
+    <h2>Cargar Reina-Valera 1960</h2>
+    <p>Selecciona tu archivo <strong>rv1960.json</strong>. Se guardará dentro de esta app en tu teléfono y no tendrás que cargarlo cada vez.</p>
+    <input id="bibleFileInput" type="file" accept=".json,application/json" />
+    <button id="loadBibleFileBtn" class="btn primary full">Usar este archivo</button>
+    <div id="setupMessage" class="progress-note">Tu progreso y la Biblia se guardarán localmente en este dispositivo.</div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="rv1960.js"></script>
+<script src="principles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
